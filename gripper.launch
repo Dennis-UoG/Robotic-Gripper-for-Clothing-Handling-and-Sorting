@@ -1,0 +1,24 @@
+<launch>
+    <!-- Arguments for serial ports. Change the defaults to match your system. -->
+    <!-- 在Linux上通常是 /dev/ttyUSB0, /dev/ttyUSB1, /dev/ttyACM0 -->
+    <!-- 在Windows上通常是 COM3, COM4, COM5 -->
+    <arg name="tf02_port" default="/dev/ttyUSB0" />
+    <arg name="dynamixel_port" default="COM5" />
+    <arg name="anyskin_port" default="/dev/ttyACM0" />
+
+    <!-- TF02 LiDAR Driver Node (C++) -->
+    <node name="tf02_driver_node" pkg="gripper_control" type="tf02_driver_node" output="screen">
+        <param name="port" type="string" value="$(arg tf02_port)" />
+    </node>
+
+    <!-- Dynamixel Driver Node (C++) -->
+    <node name="dynamixel_driver_node" pkg="gripper_control" type="dynamixel_driver_node" output="screen">
+        <param name="port" type="string" value="$(arg dynamixel_port)" />
+    </node>
+
+    <!-- Main Gripper Control Logic Node (Python) -->
+    <node name="gripper_control_node" pkg="gripper_control" type="gripper_control_node.py" output="screen">
+        <param name="anyskin_port" type="string" value="$(arg anyskin_port)" />
+    </node>
+
+</launch>
